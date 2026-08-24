@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Navneet - Expense Tracker</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js">
+    </script>
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+
+        <h1>
+            Expense Tracker
+        </h1>
+
+        <p class="subtitle">
+            Manage your income and daily expenses
+        </p>
+
+
+        <div class="dashboard">
+
+
+            <div class="card">
+
+                <h3>
+                    Total Income
+                </h3>
+
+                <h2 id="totalIncome">
+                    ₹0
+                </h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    Total Expenses
+                </h3>
+
+                <h2 id="totalAmount">
+                    ₹0
+                </h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    Remaining Balance
+                </h3>
+
+                <h2 id="remainingBalance">
+                    ₹0
+                </h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    Total Transactions
+                </h3>
+
+                <h2 id="totalTransactions">
+                    0
+                </h2>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="expense-form">
+
+            <h2>
+                Add Income
+            </h2>
+
+
+            <input
+                type="number"
+                id="incomeAmount"
+                placeholder="Enter income amount"
+            >
+
+
+            <button
+                id="addIncomeButton"
+                onclick="addIncome()"
+            >
+                Add Income
+            </button>
+
+        </div>
+
+
+
+        <h2 class="section-title">
+            Income List
+        </h2>
+
+
+        <div id="incomeList"></div>
+
+
+        <div class="expense-form">
+
+            <h2>
+                Add Expense
+            </h2>
+
+
+            <input
+                type="text"
+                id="expenseName"
+                placeholder="Expense name"
+            >
+
+
+            <input
+                type="number"
+                id="expenseAmount"
+                placeholder="Amount"
+            >
+
+
+            <select id="expenseCategory">
+
+                <option value="">
+                    Select Category
+                </option>
+
+                <option value="Food">
+                    Food
+                </option>
+
+                <option value="Travel">
+                    Travel
+                </option>
+
+                <option value="Shopping">
+                    Shopping
+                </option>
+
+                <option value="Bills">
+                    Bills
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+
+            <input
+                type="date"
+                id="expenseDate"
+            >
+
+
+            <button
+                id="addButton"
+                onclick="addExpense()"
+            >
+                Add Expense
+            </button>
+
+        </div>
+
+
+        <h2 class="section-title">
+            Expense List
+        </h2>
+
+
+        <div class="expense-filters">
+
+
+            <input
+                type="text"
+                id="searchExpense"
+                placeholder="🔍 Search expense..."
+                oninput="filterExpenses()"
+            >
+
+
+            <select
+                id="filterCategory"
+                onchange="filterExpenses()"
+            >
+
+                <option value="">
+                    All Categories
+                </option>
+
+                <option value="Food">
+                    Food
+                </option>
+
+                <option value="Travel">
+                    Travel
+                </option>
+
+                <option value="Shopping">
+                    Shopping
+                </option>
+
+                <option value="Bills">
+                    Bills
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+            
+             
+        
+        
+
+        </div>
+
+
+        <div id="expenseList"></div>
+
+
+        <h2 class="section-title">
+            Expense Analysis
+        </h2>
+
+
+        <div class="chart-container">
+
+            <h3>
+                Category-wise Expenses
+            </h3>
+
+            <canvas
+                id="expensePieChart">
+            </canvas>
+
+        </div>
+
+
+        <div class="chart-container">
+
+            <h3>
+                Category Comparison
+            </h3>
+
+            <canvas
+                id="expenseBarChart">
+            </canvas>
+
+        </div>
+
+
+        <div class="chart-container">
+
+            <h3>
+                Income vs Expense
+            </h3>
+
+            <canvas
+                id="incomeExpenseChart">
+            </canvas>
+
+        </div>
+
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
+
