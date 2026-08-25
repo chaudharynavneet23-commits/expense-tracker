@@ -135,5 +135,5 @@ Sensitive configuration such as MongoDB credentials is stored in `.env` and excl
 
 **Navneet**
 
-GitHub: https://github.com/chaudharynavneet23-commits/expense-tracker
+GitHub:https://github.com/chaudharynavneet23-commits/expense-tracker.git
 
